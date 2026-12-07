@@ -24,7 +24,7 @@ return {
       dimInactive = false,
       terminalColors = true,
       theme = "dragon",
-      backgroud = {
+      background = {
 	dark = "dragon",
 	light = "lotus",
       },
