@@ -2,7 +2,7 @@ return {
   'stevearc/oil.nvim',
   lazy = false,
   opts = {},
-  depedencies = {
+  dependencies = {
     'nvim-tree/nvim-web-devicons',
   },
   config = function ()
@@ -12,7 +12,7 @@ return {
 	['<C-h>'] = false,
 	['<M-h>'] = 'actions.select_split',
       },
-      view_option = {
+      view_options = {
 	show_hidden = true,
       },
       skip_confirm_for_simple_edits = true,
