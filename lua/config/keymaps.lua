@@ -20,8 +20,9 @@ local function wl_copy()
   local content = vim.fn.getreg('0')
   if vim.fn.has("wsl") == 1 then
     vim.fn.system("clip.exe", content)
+  else
+    vim.fn.system("wl-copy", content)
   end
-  vim.fn.system("wl-copy", content)
 end
 
-set("n", "<Leader>y", wl_copy, opts)
+set("n", "<Leader>y", wl_copy, opts_with_desc("Copia último yank para o clipboard"))
