@@ -1,5 +1,4 @@
 local g = vim.g
-local set = vim.keymap.set
 local o = vim.opt
 
 g.have_nerd_font = true
