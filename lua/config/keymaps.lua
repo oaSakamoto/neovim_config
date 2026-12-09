@@ -47,3 +47,5 @@ set('n', '<leader>ly', function()
     vim.notify('Diff staged copiado')
   end
 end, { desc = 'Copiar git diff --staged' })
+
+set('n', '<leader>cl', vim.lsp.codelens.run, { desc = 'Run codelens' })
