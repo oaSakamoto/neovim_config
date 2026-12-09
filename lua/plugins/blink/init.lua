@@ -19,9 +19,22 @@ return {
     appearance = {
       nerd_font_variant = 'mono',
     },
-    completion = { documentation = { auto_show = false } },
+    completion = {
+      documentation = {
+        auto_show = false,
+      },
+      accept = {
+        -- experimental auto-brackets support
+        auto_brackets = {
+          enabled = true,
+        },
+      },
+    },
     sources = {
       default = { 'lsp', 'path', 'snippets', 'buffer' },
+      per_filetype = {
+        lua = { inherit_defaults = true, 'lazydev' },
+      },
       providers = {
         lazydev = {
           name = 'LazyDev',
