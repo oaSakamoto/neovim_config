@@ -27,7 +27,7 @@ end
 
 set('n', '<Leader>y', wl_copy, opts_with_desc('Copia último yank para o clipboard'))
 
-vim.keymap.set('i', '<Tab>', function()
+set('i', '<Tab>', function()
   local col = vim.fn.col('.')
   local next_char = vim.fn.getline('.'):sub(col, col)
   if next_char:match('[%)%]%}"\'`>]') then
