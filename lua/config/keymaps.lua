@@ -35,3 +35,15 @@ set('i', '<Tab>', function()
   end
   return '<Tab>'
 end, { expr = true, desc = 'Tabout' })
+
+set('n', '<leader>ly', function()
+  local diff = vim.fn.system({ 'git', 'diff', '--staged' })
+  if vim.v.shell_error ~= 0 then
+    vim.notify('Erro ao rodar git diff', vim.log.levels.ERROR)
+  elseif diff == '' then
+    vim.notify('Nada em staged', vim.log.levels.WARN)
+  else
+    vim.fn.system({ 'wl-copy' }, diff)
+    vim.notify('Diff staged copiado')
+  end
+end, { desc = 'Copiar git diff --staged' })
