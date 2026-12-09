@@ -26,3 +26,12 @@ local function wl_copy()
 end
 
 set('n', '<Leader>y', wl_copy, opts_with_desc('Copia último yank para o clipboard'))
+
+vim.keymap.set('i', '<Tab>', function()
+  local col = vim.fn.col('.')
+  local next_char = vim.fn.getline('.'):sub(col, col)
+  if next_char:match('[%)%]%}"\'`>]') then
+    return '<C-g>U<Right>' -- <C-g>U preserva o undo e o "."
+  end
+  return '<Tab>'
+end, { expr = true, desc = 'Tabout' })
