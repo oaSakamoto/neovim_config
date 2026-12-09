@@ -12,5 +12,7 @@ return {
   },
   lazy = false,
   config = function()
+    require("plugins.lsp.go")
+    require("plugins.lsp.lua")
   end
 }
